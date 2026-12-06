@@ -12,8 +12,8 @@ callout:
   name: "PollyDB"
   tagline: "面向 AI Agent 的版本化混合存储引擎"
   description: "结合可验证内容寻址树与原生向量检索，为跨会话智能体提供可分支、可回溯的长期记忆底座。"
-  url: "https://bullsoft.org"
-  buttonText: "了解更多技术细节 →"
+  url: "https://github.com/guweigang/pollydb"
+  buttonText: "查看 GitHub 源码 →"
 ---
 
 当 AI Agent 开始承担跨天、跨周的复杂任务时，“记忆管理”就从简单的对话历史拼接，演变成了一个严肃的存储引擎问题。

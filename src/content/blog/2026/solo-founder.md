@@ -12,7 +12,7 @@ callout:
   name: "布尔软件 Bullsoft"
   tagline: "克制、高效、经得起时间考验的独立软件品牌"
   description: "探索布尔软件旗下的桌面商业应用、开源开发者工具与垂直效率产品矩阵。"
-  url: "https://bullsoft.org"
+  url: "https://www.bullsoft.org/"
   buttonText: "访问 Bullsoft 官网 →"
 ---
 

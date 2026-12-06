@@ -7,7 +7,7 @@ readTime: "2 分钟阅读"
 description: "今天试用了传说中的Propel，感觉相当好，果然是个不错的ORM。不过它依赖于Phing，正好这两个项目都是BullSoft关注的项目。现在我就来讲下如何配置环境，两个项目都支持Pear安装，但是今天无论如何也装不上Phing，所以就讲讲单独安装的过程吧。"
 permalink: "blog/2011/03/05/propel-orm-plus-phing-on-windows"
 ---
-今天试用了传说中的Propel，感觉相当好，果然是个不错的ORM。不过它依赖于Phing，正好这两个项目都是[BullSoft](http://bullsoft.org)关注的项目。现在我就来讲下如何配置环境，两个项目都支持Pear安装，但是今天无论如何也装不上Phing，所以就讲讲单独安装的过程吧。
+今天试用了传说中的Propel，感觉相当好，果然是个不错的ORM。不过它依赖于Phing，正好这两个项目都是[BullSoft](https://www.bullsoft.org/)关注的项目。现在我就来讲下如何配置环境，两个项目都支持Pear安装，但是今天无论如何也装不上Phing，所以就讲讲单独安装的过程吧。
 
 1. 下载两个包
 
