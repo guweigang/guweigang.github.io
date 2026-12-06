@@ -4,7 +4,7 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
-  activeNav?: 'articles' | 'archive' | 'about' | 'life';
+  activeNav?: 'articles' | 'archive' | 'about';
 }
 
 const {
@@ -134,7 +134,6 @@ const currentYear = new Date().getFullYear();
           </div>
           <div class="flex flex-wrap items-center gap-4">
             <a href="/archive" class="hover:text-zinc-800 dark:hover:text-zinc-200">归档</a>
-            <a href="/life" class="hover:text-zinc-800 dark:hover:text-zinc-200">生活</a>
             <a href="/about" class="hover:text-zinc-800 dark:hover:text-zinc-200">关于</a>
             <a href="/rss.xml" class="hover:text-zinc-800 dark:hover:text-zinc-200">RSS</a>
             <a href="https://github.com/guweigang" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-800 dark:hover:text-zinc-200">GitHub</a>
