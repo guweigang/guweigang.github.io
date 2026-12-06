@@ -1,0 +1,23 @@
+{
+  "name": "guweigang.github.io",
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/guweigang/guweigang.github.io.git"
+  },
+  "author": "Gu Weigang (愚者)",
+  "license": "ISC",
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.4.14",
+    "tailwindcss": "^4.3.5"
+  }
+}

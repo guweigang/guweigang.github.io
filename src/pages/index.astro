@@ -1,0 +1,134 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AuthorHero from '../components/AuthorHero.astro';
+import ProductGrid from '../components/ProductGrid.astro';
+
+const allPosts = await getCollection('blog');
+
+const modernPosts = allPosts
+  .filter((post) => post.data.date.getFullYear() >= 2026)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+
+const archiveCount = allPosts.length - modernPosts.length;
+
+const categories = ['产品发布', '架构演进', '创始人手记'];
+
+const productColorClass: Record<string, string> = {
+  blue: 'text-blue-600 dark:text-blue-400',
+  emerald: 'text-emerald-600 dark:text-emerald-400',
+  purple: 'text-purple-600 dark:text-purple-400',
+  zinc: 'text-zinc-600 dark:text-zinc-400',
+};
+
+function formatDate(d: Date) {
+  return d.toISOString().slice(0, 10);
+}
+---
+
+<BaseLayout activeNav="articles">
+  <div class="fade-in">
+    <AuthorHero />
+
+    <!-- 文章时间流（博客核心主体：默认展示 2026+ 现代文章） -->
+    <section id="articles" class="py-10">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+        <div class="flex flex-wrap items-center gap-1.5" id="category-filters">
+          <button
+            type="button"
+            data-filter="all"
+            class="filter-btn active px-3 py-1 rounded-full text-xs font-medium bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 transition-colors cursor-pointer"
+          >
+            全部文章
+          </button>
+          {categories.map((cat) => (
+            <button
+              type="button"
+              data-filter={cat}
+              class="filter-btn px-3 py-1 rounded-full text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors cursor-pointer"
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+        <div class="flex items-center gap-3 text-xs text-zinc-400 dark:text-zinc-500">
+          <span class="font-mono">2026</span>
+          <span>·</span>
+          <a href="/archive" class="hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+            往年归档 ({archiveCount}) →
+          </a>
+        </div>
+      </div>
+
+      <div class="divide-y divide-zinc-200/70 dark:divide-zinc-800/70" id="article-list">
+        {modernPosts.map((post) => (
+          <article data-category={post.data.category} class="article-card group py-7 first:pt-1">
+            <a href={`/${post.data.permalink}`} class="block">
+              <div class="flex flex-wrap items-center gap-2.5 text-xs text-zinc-400 dark:text-zinc-500 mb-2.5">
+                <time class="font-mono">{formatDate(post.data.date)}</time>
+                <span>·</span>
+                <span class="text-zinc-600 dark:text-zinc-300 font-medium">{post.data.category}</span>
+                {post.data.productTag && (
+                  <>
+                    <span>·</span>
+                    <span class:list={['font-medium', productColorClass[post.data.productColor]]}>
+                      {post.data.productTag}
+                    </span>
+                  </>
+                )}
+                {post.data.readTime && <span class="ml-auto font-mono">{post.data.readTime}</span>}
+              </div>
+              <h2 class="text-lg sm:text-xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors mb-2.5">
+                {post.data.title}
+              </h2>
+              {post.data.description && (
+                <p class="text-sm sm:text-[15px] text-zinc-600 dark:text-zinc-400 leading-relaxed mb-3">
+                  {post.data.description}
+                </p>
+              )}
+              <span class="inline-flex items-center gap-1 text-xs font-medium text-blue-600 dark:text-blue-400">
+                阅读全文 →
+              </span>
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <div class="pt-6 border-t border-zinc-200/70 dark:border-zinc-800/70 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+        <span>2009–2015 年技术博客已完整收录于历史归档</span>
+        <a href="/archive" class="font-medium text-blue-600 dark:text-blue-400 hover:underline">
+          浏览全部 {archiveCount} 篇早期文章 →
+        </a>
+      </div>
+    </section>
+
+    <ProductGrid />
+  </div>
+
+  <script is:inline>
+    (function () {
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const articleCards = document.querySelectorAll('.article-card');
+
+      filterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          filterBtns.forEach(function (b) {
+            b.classList.remove('bg-zinc-900', 'text-white', 'dark:bg-zinc-100', 'dark:text-zinc-900');
+            b.classList.add('text-zinc-500', 'dark:text-zinc-400');
+          });
+          btn.classList.add('bg-zinc-900', 'text-white', 'dark:bg-zinc-100', 'dark:text-zinc-900');
+          btn.classList.remove('text-zinc-500', 'dark:text-zinc-400');
+
+          const filter = btn.dataset.filter;
+          articleCards.forEach(function (card) {
+            if (filter === 'all' || card.dataset.category === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</BaseLayout>

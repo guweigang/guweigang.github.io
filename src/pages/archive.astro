@@ -1,0 +1,149 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const allPosts = (await getCollection('blog')).sort(
+  (a, b) => b.data.date.getTime() - a.data.date.getTime()
+);
+
+const groupedByYear = new Map<number, typeof allPosts>();
+for (const post of allPosts) {
+  const year = post.data.date.getFullYear();
+  if (!groupedByYear.has(year)) {
+    groupedByYear.set(year, []);
+  }
+  groupedByYear.get(year)!.push(post);
+}
+
+const years = Array.from(groupedByYear.keys()).sort((a, b) => b - a);
+---
+
+<BaseLayout
+  title="文章归档 — 愚者 (guweigang.com)"
+  description="愚者自 2009 年以来的全部博客文章按年份归档。"
+  activeNav="archive"
+>
+  <div class="py-10 fade-in">
+    <header class="pb-8 mb-8 border-b border-zinc-200/70 dark:border-zinc-800/70">
+      <div class="flex flex-wrap items-center justify-between gap-4 mb-4">
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+            文章归档
+          </h1>
+          <p class="text-sm text-zinc-500 dark:text-zinc-400 mt-1.5">
+            共收录 <span class="font-mono font-semibold text-zinc-800 dark:text-zinc-200">{allPosts.length}</span> 篇文章，跨越 {years[years.length - 1]} — {years[0]} 年的软件工程、开源与创业记录。
+          </p>
+        </div>
+        <div class="w-full sm:w-64">
+          <input
+            id="archive-search"
+            type="search"
+            placeholder="搜索标题或标签..."
+            class="w-full px-3.5 py-2 rounded-xl text-sm bg-white dark:bg-[#121215] border border-zinc-200/80 dark:border-zinc-800/80 text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-blue-500 transition-colors"
+          />
+        </div>
+      </div>
+
+      <!-- 年份快速导航 -->
+      <div class="flex flex-wrap items-center gap-2 pt-2">
+        {years.map((year) => (
+          <a
+            href={`#year-${year}`}
+            class="px-2.5 py-1 rounded-lg text-xs font-mono bg-zinc-100 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-blue-50/70 dark:hover:bg-blue-950/40 transition-colors"
+          >
+            {year} <span class="text-zinc-400 dark:text-zinc-500">({groupedByYear.get(year)!.length})</span>
+          </a>
+        ))}
+      </div>
+    </header>
+
+    <div id="archive-list" class="space-y-10">
+      {years.map((year) => {
+        const posts = groupedByYear.get(year)!;
+        return (
+          <section id={`year-${year}`} class="archive-year-group scroll-mt-20">
+            <div class="flex items-baseline justify-between mb-4 pb-2 border-b border-zinc-200/60 dark:border-zinc-800/60">
+              <h2 class="text-lg font-bold font-mono text-zinc-900 dark:text-zinc-100">{year}</h2>
+              <span class="text-xs font-mono text-zinc-400 dark:text-zinc-500 year-count">
+                {posts.length} 篇
+              </span>
+            </div>
+
+            <ul class="space-y-2.5">
+              {posts.map((post) => {
+                const mmdd = post.data.date.toISOString().slice(5, 10);
+                const searchKey = `${post.data.title} ${post.data.tags.join(' ')} ${post.data.category}`.toLowerCase();
+                return (
+                  <li data-search={searchKey} class="archive-item">
+                    <a
+                      href={`/${post.data.permalink}`}
+                      class="group flex items-baseline gap-3 sm:gap-4 py-1.5 rounded-lg hover:bg-zinc-100/60 dark:hover:bg-zinc-900/50 px-2 -mx-2 transition-colors"
+                    >
+                      <time class="font-mono text-xs text-zinc-400 dark:text-zinc-500 shrink-0">
+                        {mmdd}
+                      </time>
+                      <span class="text-sm sm:text-[15px] text-zinc-700 dark:text-zinc-300 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors flex-1">
+                        {post.data.title}
+                      </span>
+                      {year >= 2026 && (
+                        <span class="text-[11px] px-2 py-0.5 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 font-medium shrink-0">
+                          {post.data.category}
+                        </span>
+                      )}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })}
+    </div>
+
+    <div id="archive-empty" class="hidden py-16 text-center text-sm text-zinc-400 dark:text-zinc-500">
+      未找到匹配的文章，请尝试其他关键词。
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      const input = document.getElementById('archive-search');
+      const groups = document.querySelectorAll('.archive-year-group');
+      const emptyEl = document.getElementById('archive-empty');
+      if (!input) return;
+
+      input.addEventListener('input', function () {
+        const q = input.value.trim().toLowerCase();
+        let totalVisible = 0;
+
+        groups.forEach(function (group) {
+          const items = group.querySelectorAll('.archive-item');
+          let visibleInYear = 0;
+          items.forEach(function (item) {
+            const hay = item.dataset.search || '';
+            if (!q || hay.includes(q)) {
+              item.classList.remove('hidden');
+              visibleInYear++;
+              totalVisible++;
+            } else {
+              item.classList.add('hidden');
+            }
+          });
+          const countEl = group.querySelector('.year-count');
+          if (countEl) {
+            countEl.textContent = visibleInYear + ' 篇';
+          }
+          if (visibleInYear === 0) {
+            group.classList.add('hidden');
+          } else {
+            group.classList.remove('hidden');
+          }
+        });
+
+        if (emptyEl) {
+          emptyEl.classList.toggle('hidden', totalVisible > 0);
+        }
+      });
+    })();
+  </script>
+</BaseLayout>

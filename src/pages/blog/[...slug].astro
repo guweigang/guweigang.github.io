@@ -1,0 +1,114 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCallout from '../../components/ProductCallout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({
+    params: { slug: post.data.permalink.replace(/^blog\//, '') },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+
+const dateStr = post.data.date.toISOString().slice(0, 10);
+const isArchive = post.data.date.getFullYear() < 2026;
+
+const productBadgeClass: Record<string, string> = {
+  blue: 'bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400',
+  emerald: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400',
+  purple: 'bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400',
+  zinc: 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300',
+};
+---
+
+<BaseLayout
+  title={`${post.data.title} — 愚者`}
+  description={post.data.description || post.data.title}
+  activeNav={isArchive ? 'archive' : 'articles'}
+>
+  <div class="py-10 fade-in">
+    <a
+      href={isArchive ? '/archive' : '/'}
+      class="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 mb-8 transition-colors"
+    >
+      {isArchive ? '← 返回历史归档' : '← 返回文章列表'}
+    </a>
+
+    <article>
+      <header class="pb-8 mb-8 border-b border-zinc-200/80 dark:border-zinc-800/80">
+        <div class="flex flex-wrap items-center gap-2.5 text-xs text-zinc-500 dark:text-zinc-400 mb-4">
+          <time class="font-mono">{dateStr}</time>
+          <span>·</span>
+          <span class="px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 font-medium">
+            {post.data.category}
+          </span>
+          {post.data.productTag && (
+            <span class:list={['px-2 py-0.5 rounded font-medium', productBadgeClass[post.data.productColor]]}>
+              {post.data.productTag}
+            </span>
+          )}
+          {post.data.readTime && <span class="ml-auto font-mono">{post.data.readTime}</span>}
+        </div>
+
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50 leading-snug mb-5">
+          {post.data.title}
+        </h1>
+
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 text-xs text-zinc-500 dark:text-zinc-400">
+            <img
+              src="/avatar.jpg"
+              alt="愚者"
+              class="w-7 h-7 rounded-full object-cover ring-1 ring-amber-500/40"
+            />
+            <div>
+              <span class="font-medium text-zinc-900 dark:text-zinc-200">愚者</span>
+              <span class="mx-1.5">·</span>
+              <span>布尔软件 (Bullsoft) 创始人</span>
+            </div>
+          </div>
+
+          {post.data.tags.length > 0 && (
+            <div class="flex flex-wrap items-center gap-1.5">
+              {post.data.tags.slice(0, 5).map((tag) => (
+                <span class="text-[11px] px-2 py-0.5 rounded-full bg-zinc-100/80 dark:bg-zinc-800/80 text-zinc-500 dark:text-zinc-400 font-mono">
+                  #{tag}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      </header>
+
+      <div class="article-prose text-zinc-700 dark:text-zinc-300">
+        <Content />
+      </div>
+
+      {post.data.callout && (
+        <ProductCallout
+          name={post.data.callout.name}
+          tagline={post.data.callout.tagline}
+          description={post.data.callout.description}
+          url={post.data.callout.url}
+          buttonText={post.data.callout.buttonText}
+        />
+      )}
+
+      {isArchive && (
+        <aside class="mt-12 p-5 rounded-xl bg-zinc-100/70 dark:bg-zinc-900/60 border border-zinc-200/80 dark:border-zinc-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-zinc-500 dark:text-zinc-400">
+          <div>
+            本文写于 <span class="font-mono text-zinc-700 dark:text-zinc-300">{dateStr}</span>，收录于早年个人技术博客归档，部分外部链接或环境细节可能已随时间变化。
+          </div>
+          <div class="flex items-center gap-4 shrink-0 font-medium">
+            <a href="/archive" class="text-blue-600 dark:text-blue-400 hover:underline">查看全部归档</a>
+            <a href="/" class="text-zinc-700 dark:text-zinc-200 hover:underline">回到首页 →</a>
+          </div>
+        </aside>
+      )}
+    </article>
+  </div>
+</BaseLayout>

@@ -1,0 +1,199 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-serif: "Songti SC", "Noto Serif SC", Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.25s ease-out forwards;
+}
+
+.article-prose p {
+  margin-bottom: 1.45rem;
+  line-height: 1.9;
+  font-size: 1.035rem;
+}
+
+.article-prose h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-top: 2.5rem;
+  margin-bottom: 1rem;
+  letter-spacing: -0.015em;
+  color: rgb(24 24 27);
+}
+
+.dark .article-prose h2 {
+  color: rgb(244 244 245);
+}
+
+.article-prose h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  color: rgb(24 24 27);
+}
+
+.dark .article-prose h3 {
+  color: rgb(244 244 245);
+}
+
+.article-prose h4 {
+  font-size: 1.035rem;
+  font-weight: 600;
+  margin-top: 1.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.article-prose blockquote {
+  border-left: 3px solid #2563eb;
+  padding-left: 1.15rem;
+  margin: 1.75rem 0;
+  font-style: italic;
+  color: rgb(82 82 91);
+}
+
+.dark .article-prose blockquote {
+  color: rgb(161 161 170);
+}
+
+.article-prose ul {
+  list-style-type: disc;
+  padding-left: 1.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.article-prose ol {
+  list-style-type: decimal;
+  padding-left: 1.4rem;
+  margin-bottom: 1.5rem;
+}
+
+.article-prose li {
+  margin-bottom: 0.65rem;
+  line-height: 1.8;
+}
+
+.article-prose li > ul,
+.article-prose li > ol {
+  margin-top: 0.45rem;
+  margin-bottom: 0.45rem;
+}
+
+.article-prose a {
+  color: #2563eb;
+  text-decoration: underline;
+  text-decoration-color: rgba(37, 99, 235, 0.35);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s ease;
+}
+
+.dark .article-prose a {
+  color: #60a5fa;
+  text-decoration-color: rgba(96, 165, 250, 0.35);
+}
+
+.article-prose a:hover {
+  text-decoration-color: currentColor;
+}
+
+.article-prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.875em;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.375rem;
+  background-color: rgb(244 244 245);
+  color: rgb(24 24 27);
+}
+
+.dark .article-prose :not(pre) > code {
+  background-color: rgb(39 39 42);
+  color: rgb(244 244 245);
+}
+
+.article-prose pre {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgb(228 228 231);
+  overflow-x: auto;
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.dark .article-prose pre {
+  border-color: rgb(39 39 42);
+}
+
+.dark .astro-code,
+.dark .astro-code span {
+  color: var(--shiki-dark) !important;
+  background-color: var(--shiki-dark-bg) !important;
+}
+
+.article-prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  margin: 1.5rem auto;
+  border: 1px solid rgb(228 228 231 / 0.7);
+}
+
+.dark .article-prose img {
+  border-color: rgb(39 39 42 / 0.8);
+}
+
+.article-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.75rem 0;
+  font-size: 0.9rem;
+  display: block;
+  overflow-x: auto;
+}
+
+.article-prose th,
+.article-prose td {
+  border: 1px solid rgb(228 228 231);
+  padding: 0.55rem 0.8rem;
+  text-align: left;
+}
+
+.dark .article-prose th,
+.dark .article-prose td {
+  border-color: rgb(39 39 42);
+}
+
+.article-prose th {
+  background-color: rgb(244 244 245);
+  font-weight: 600;
+}
+
+.dark .article-prose th {
+  background-color: rgb(24 24 27);
+}
+
+.article-prose hr {
+  border: 0;
+  border-top: 1px solid rgb(228 228 231 / 0.8);
+  margin: 2rem 0;
+}
+
+.dark .article-prose hr {
+  border-top-color: rgb(39 39 42 / 0.8);
+}
