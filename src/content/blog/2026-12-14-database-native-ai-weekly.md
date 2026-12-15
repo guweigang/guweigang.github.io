@@ -6,7 +6,7 @@ tags: ["数据库原生 AI", "DB Agent", "Notebook", "语义层", "研究周报"
 productTag: "AI Data Studio"
 productColor: "blue"
 description: "Databricks、Snowflake、Hex、DBeaver 等产品的最新进展，以及可验证、可复用的数据工作方式。"
-permalink: "2026/12/14/database-native-ai-weekly"
+permalink: "blog/2026/12/14/database-native-ai-weekly"
 ---
 
 > 第 01 期｜研究周期：2026 年 12 月 7 日至 13 日。本文依据公开的一手发布资料，区分正式发布、预览与工程实践。
