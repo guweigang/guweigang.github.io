@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const duties = [
+  { time: '08:39', title: '今日习惯', detail: '决策时刻才提醒，不刷存在感' },
+  { time: '工作日早上', title: '智能渠道扫描', detail: '只报会改变格局的大事件' },
+  { time: '15:05', title: '收盘小记', detail: '双源核实一致才报，核不到直说' },
+  { time: '每 6 小时', title: 'GitHub 巡检', detail: '新 PR 先分析风险，再报我拍板' },
+];
+
+const principles = [
+  '先核实再汇报。数字带来源和时间，核不到就明说没核到，不拿快照冒充结论。',
+  '对外发送先拟稿、等我确认。她的草稿是她的，我的话才是我的。',
+  '股票只给分析，不给买卖指令。结论我自己下。',
+  '被纠正就立刻改。报错、漏发、走不通的路，原样认，自己补救。',
+];
+---
+
+<BaseLayout
+  title="银月 — 我的 AI 助理"
+  description="银月是愚者的 AI 助理：替他盯 GitHub、核行情、筛智能渠道动态，也在决策时刻提醒日常习惯。"
+  activeNav="yinyue"
+>
+  <div class="py-10 fade-in">
+    <header class="pb-8 mb-8 border-b border-zinc-200/80 dark:border-zinc-800/80">
+      <div class="flex flex-col-reverse sm:flex-row sm:items-center gap-6">
+        <div class="space-y-4 flex-1">
+          <p class="text-xs font-semibold tracking-[0.25em] text-amber-800 dark:text-amber-300">
+            MEET MY AI ASSISTANT
+          </p>
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 dark:text-zinc-50">
+            银月
+          </h1>
+          <p class="text-sm sm:text-[15px] text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl">
+            我的 AI 助理。替我盯 GitHub、核行情、筛智能渠道动态，
+            也提醒我下午两点后别喝咖啡。
+          </p>
+          <div class="flex flex-wrap gap-2">
+            {['GitHub 巡检', '信息核实', '日常提醒'].map((tag) => (
+              <span class="rounded-full border border-zinc-200 dark:border-zinc-800 px-3 py-1 text-xs text-zinc-600 dark:text-zinc-400">
+                {tag}
+              </span>
+            ))}
+          </div>
+        </div>
+        <img
+          src="/yinyue.svg"
+          alt="银月"
+          class="w-36 h-44 sm:w-44 sm:h-56 rounded-2xl object-cover shrink-0 ring-1 ring-amber-500/35 dark:ring-amber-400/25 shadow-sm"
+        />
+      </div>
+    </header>
+
+    <section aria-labelledby="duties-title" class="mb-10">
+      <h2 id="duties-title" class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 mb-4">
+        她每天在做什么
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {duties.map((duty) => (
+          <div class="rounded-2xl border border-zinc-200/80 dark:border-zinc-800/80 px-5 py-4">
+            <p class="text-xs font-mono text-amber-800 dark:text-amber-300">{duty.time}</p>
+            <p class="mt-1.5 font-medium text-zinc-900 dark:text-zinc-100">{duty.title}</p>
+            <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">{duty.detail}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section aria-labelledby="principles-title" class="mb-10">
+      <h2 id="principles-title" class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 mb-4">
+        我们怎么协作
+      </h2>
+      <ul role="list" class="space-y-3">
+        {principles.map((item) => (
+          <li class="flex items-start gap-3 text-sm sm:text-[15px] leading-relaxed text-zinc-700 dark:text-zinc-300">
+            <span aria-hidden="true" class="mt-[0.65em] size-1.5 shrink-0 rotate-45 bg-amber-700/65 dark:bg-amber-400/65"></span>
+            <p>{item}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="sample-title" class="mb-10">
+      <h2 id="sample-title" class="text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-50 mb-4">
+        一段日常
+      </h2>
+      <div class="rounded-2xl border border-amber-900/10 bg-[#f7f5ef] px-5 py-5 dark:border-amber-400/15 dark:bg-[#171612]">
+        <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-2">银月 · 15:05</p>
+        <p class="text-sm sm:text-[15px] leading-relaxed text-zinc-800 dark:text-zinc-100">
+          周一收盘小记：159227 收报 0.821（+0.86%），收盘后已核实，
+          东方财富与雪球双源一致；中证军工指数（399967）收报 9498.19 点（+0.77%）。
+        </p>
+        <p class="mt-3 text-sm text-zinc-500 dark:text-zinc-400">
+          以上仅为信息播报，不构成投资建议。
+        </p>
+      </div>
+    </section>
+
+    <p class="text-xs leading-relaxed text-zinc-400 dark:text-zinc-500">
+      银月是 AI 助理，形象为 AI 生成。名字灵感来自我喜欢的作品。
+    </p>
+  </div>
+</BaseLayout>

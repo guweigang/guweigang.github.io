@@ -4,7 +4,7 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
-  activeNav?: 'articles' | 'archive' | 'about' | 'column';
+  activeNav?: 'articles' | 'archive' | 'about' | 'column' | 'yinyue';
 }
 
 const {
@@ -83,6 +83,17 @@ const currentYear = new Date().getFullYear();
               作品
             </a>
             <a
+              href="/yinyue"
+              class:list={[
+                'transition-colors',
+                activeNav === 'yinyue'
+                  ? 'text-zinc-900 dark:text-zinc-100 font-medium'
+                  : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100',
+              ]}
+            >
+              银月
+            </a>
+            <a
               href="/about"
               class:list={[
                 'transition-colors',
@@ -135,6 +146,7 @@ const currentYear = new Date().getFullYear();
           </div>
           <div class="flex flex-wrap items-center gap-4">
             <a href="/archive" class="hover:text-zinc-800 dark:hover:text-zinc-200">归档</a>
+            <a href="/yinyue" class="hover:text-zinc-800 dark:hover:text-zinc-200">银月</a>
             <a href="/about" class="hover:text-zinc-800 dark:hover:text-zinc-200">关于</a>
             <a href="/rss.xml" class="hover:text-zinc-800 dark:hover:text-zinc-200">RSS</a>
             <a href="https://github.com/guweigang" target="_blank" rel="noopener noreferrer" class="hover:text-zinc-800 dark:hover:text-zinc-200">GitHub</a>
