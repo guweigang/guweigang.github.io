@@ -12,7 +12,7 @@ const modernPosts = allPosts
 
 const archiveCount = allPosts.length - modernPosts.length;
 
-const categories = ['产品发布', '架构演进', '创始人手记'];
+const categories = ['产品发布', '架构演进', '创始人手记', 'AI 原生时代方法论'];
 
 const productColorClass: Record<string, string> = {
   blue: 'text-blue-600 dark:text-blue-400',
@@ -29,6 +29,11 @@ function formatDate(d: Date) {
 <BaseLayout activeNav="articles">
   <div class="fade-in">
     <AuthorHero />
+
+    <a href="/columns/ai-native-methodology/" class="group block rounded-xl border border-zinc-200/80 dark:border-zinc-800/80 px-5 py-5 mt-4 hover:border-blue-400/70 transition-colors">
+      <div class="flex items-center justify-between gap-3"><h2 class="text-lg font-bold group-hover:text-blue-600 dark:group-hover:text-blue-400">AI 原生时代方法论</h2><span class="text-sm text-blue-600 dark:text-blue-400 shrink-0">进入专栏 →</span></div>
+      <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">从软件抽象与人机交互，到企业世界模型、AI 原生组织与竞争战略。</p>
+    </a>
 
     <!-- 文章时间流（博客核心主体：默认展示 2026+ 现代文章） -->
     <section id="articles" class="py-10">

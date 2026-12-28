@@ -4,7 +4,7 @@ import '../styles/global.css';
 interface Props {
   title?: string;
   description?: string;
-  activeNav?: 'articles' | 'archive' | 'about';
+  activeNav?: 'articles' | 'archive' | 'about' | 'column';
 }
 
 const {
@@ -52,7 +52,7 @@ const currentYear = new Date().getFullYear();
             <span class="text-xs text-zinc-400 dark:text-zinc-500 font-mono hidden sm:inline">guweigang.com</span>
           </a>
 
-          <nav class="flex items-center gap-3.5 sm:gap-5 text-sm">
+          <nav class="flex items-center gap-2.5 sm:gap-5 text-sm">
             <a
               href="/#articles"
               class:list={[
@@ -64,6 +64,7 @@ const currentYear = new Date().getFullYear();
             >
               文章
             </a>
+            <a href="/columns/ai-native-methodology/" class:list={['transition-colors whitespace-nowrap', activeNav === 'column' ? 'text-zinc-900 dark:text-zinc-100 font-medium' : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100']}>专栏</a>
             <a
               href="/archive"
               class:list={[
@@ -96,7 +97,7 @@ const currentYear = new Date().getFullYear();
               href="https://www.bullsoft.org/"
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex items-center gap-1 text-zinc-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+              class="hidden md:inline-flex items-center gap-1 text-zinc-500 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
             >
               Bullsoft
               <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">

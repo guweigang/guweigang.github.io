@@ -15,6 +15,7 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 
 const dateStr = post.data.date.toISOString().slice(0, 10);
+const isMethodology = post.data.category === 'AI 原生时代方法论';
 const isArchive = post.data.date.getFullYear() < 2026;
 
 const productBadgeClass: Record<string, string> = {
@@ -28,14 +29,14 @@ const productBadgeClass: Record<string, string> = {
 <BaseLayout
   title={`${post.data.title} — 愚者`}
   description={post.data.description || post.data.title}
-  activeNav={isArchive ? 'archive' : 'articles'}
+  activeNav={isMethodology ? 'column' : isArchive ? 'archive' : 'articles'}
 >
   <div class="py-10 fade-in">
     <a
-      href={isArchive ? '/archive' : '/'}
+      href={isMethodology ? '/columns/ai-native-methodology/' : isArchive ? '/archive' : '/'}
       class="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 mb-8 transition-colors"
     >
-      {isArchive ? '← 返回历史归档' : '← 返回文章列表'}
+      {isMethodology ? '← 返回专栏' : isArchive ? '← 返回历史归档' : '← 返回文章列表'}
     </a>
 
     <article>

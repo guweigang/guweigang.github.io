@@ -1,0 +1,57 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog'))
+  .filter(post => post.data.category === 'AI 原生时代方法论')
+  .sort((a,b) => a.data.date.getTime() - b.data.date.getTime());
+const topics = [
+  { name: '产品与交互', intro: '重新思考需求表达、产品定义与交互方式。' },
+  { name: '软件与架构', intro: '从软件抽象到领域知识、世界模型与可执行应用。' },
+  { name: '用户世界模型', intro: '理解用户：从一群一策到一客一策的认知与工程。' },
+  { name: '战略与组织', intro: '生产力、生产关系与企业差异化竞争。' },
+  { name: '组织与人才', intro: '人机共创与工程人才的成长机制。' },
+];
+---
+<BaseLayout title="AI 原生时代方法论 — 愚者" description="关于 AI 原生软件、世界模型、组织变革与竞争战略的持续思考。" activeNav="column">
+  <div class="py-10 fade-in">
+    <a href="/" class="text-xs text-zinc-500 hover:text-blue-600 dark:hover:text-blue-400">← 返回首页</a>
+    <header class="mt-8 mb-10 pb-8 border-b border-zinc-200/80 dark:border-zinc-800/80">
+      <h1 class="text-3xl sm:text-4xl tracking-tight font-bold leading-snug">AI 原生时代方法论</h1>
+      <p class="mt-4 text-lg font-medium text-zinc-700 dark:text-zinc-300">AI 让什么变得廉价了，又让什么变得昂贵了？</p>
+      <p class="mt-4 text-sm sm:text-base leading-relaxed text-zinc-600 dark:text-zinc-400">当技术能力快速普及，真正需要重新思考的已经不只是工具，而是需求定义、软件抽象、用户理解、组织方式以及企业如何形成竞争优势。这个专栏持续记录这些问题。</p>
+      <p class="mt-5 text-xs text-zinc-500 dark:text-zinc-400">{posts.length} 篇历史整理文章 · 始于 2026 年 7 月</p>
+      <p class="mt-2 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">归档说明：2026-12-28 根据历史讨论及成稿线索整理，保留当时的北京时间；尚未找回逐字原文，不等同于当时的完整原稿或首次公开发布日期。</p>
+    </header>
+    <div class="space-y-9">
+      {topics.map(topic => {
+        const group = posts.filter(post => post.data.tags.includes(topic.name));
+        return group.length > 0 && (
+          <section>
+            <h2 class="text-xl font-bold">{topic.name}</h2>
+            <p class="mt-1 text-sm text-zinc-500 dark:text-zinc-400">{topic.intro}</p>
+            <div class="mt-4 divide-y divide-zinc-200/70 dark:divide-zinc-800/70">
+              {group.map(post => (
+                <a href={`/${post.data.permalink}/`} class="block group py-4">
+                  <time class="text-xs font-mono text-zinc-500">{post.data.date.toISOString().slice(0,10)}</time>
+                  <h3 class="mt-1 text-base sm:text-lg font-semibold group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">{post.data.title}</h3>
+                  <p class="mt-1 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">{post.data.description}</p>
+                </a>
+              ))}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+    <section class="mt-10 pt-8 border-t border-zinc-200/80 dark:border-zinc-800/80">
+      <h2 class="text-lg font-bold">待补入历史原稿与后续专题</h2>
+      <ul class="mt-4 space-y-2 text-sm text-zinc-600 dark:text-zinc-400">
+        <li>AI 原生应用的定义与系统边界</li>
+        <li>企业世界模型：目标、业务能力、流程与制度、现状、常识</li>
+        <li>AI 原生组织：从生产力到生产关系</li>
+        <li>AI 时代真正需要重新设计的，不只是 SQL 输入框，而是整个数据工作的组织方式</li>
+      </ul>
+      <p class="mt-4 text-xs text-zinc-500">上述主题已有讨论或写作线索，待核对原稿与确切日期后单独归档。</p>
+    </section>
+  </div>
+</BaseLayout>
