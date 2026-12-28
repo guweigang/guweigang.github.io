@@ -5,7 +5,7 @@ import ProductGrid from '../components/ProductGrid.astro';
 
 <BaseLayout
   title="关于愚者 — 布尔软件 Bullsoft 创始人"
-  description="关于愚者（顾伟刚）：布尔软件 Bullsoft 创始人，个人经历、开源项目与联系方式。"
+  description="关于愚者（顾伟刚）：布尔软件 Bullsoft 创始人，个人经历、座右铭与联系方式。"
   activeNav="about"
 >
   <div class="py-10 fade-in">
@@ -29,12 +29,33 @@ import ProductGrid from '../components/ProductGrid.astro';
       </div>
     </header>
 
-    <div class="article-prose text-zinc-700 dark:text-zinc-300">
-      <blockquote>
-        <p>学习不分春夏秋冬，贵在坚持；奋斗可分鼠雀鲲鹏，人生贵搏。</p>
-        <p>山不过来，我就过去。</p>
-      </blockquote>
+    <section aria-labelledby="motto-title" class="mb-10 rounded-2xl border border-amber-900/10 bg-[#f7f5ef] px-5 py-6 sm:px-8 sm:py-8 dark:border-amber-400/15 dark:bg-[#171612]">
+      <div class="mb-5 flex items-center gap-3">
+        <span aria-hidden="true" class="h-px w-6 bg-amber-700/60 dark:bg-amber-400/50"></span>
+        <h2 id="motto-title" class="text-xs font-semibold tracking-[0.25em] text-amber-800 dark:text-amber-300">座右铭</h2>
+        <span aria-hidden="true" class="h-px flex-1 bg-amber-900/10 dark:bg-amber-400/15"></span>
+      </div>
+      <ul role="list" class="space-y-4 font-serif text-[17px] font-medium leading-relaxed tracking-wide text-zinc-800 sm:text-lg dark:text-zinc-100">
+        <li class="flex items-start gap-3">
+          <span aria-hidden="true" class="mt-[0.65em] size-1.5 shrink-0 rotate-45 bg-amber-700/65 dark:bg-amber-400/65"></span>
+          <p>学习不分春夏秋冬，贵在坚持；<wbr />奋斗可分鼠雀鲲鹏，人生贵搏。</p>
+        </li>
+        <li class="flex items-start gap-3">
+          <span aria-hidden="true" class="mt-[0.65em] size-1.5 shrink-0 rotate-45 bg-amber-700/65 dark:bg-amber-400/65"></span>
+          <p>山不过来，我就过去。</p>
+        </li>
+        <li class="flex items-start gap-3">
+          <span aria-hidden="true" class="mt-[0.65em] size-1.5 shrink-0 rotate-45 bg-amber-700/65 dark:bg-amber-400/65"></span>
+          <p>道心坚定，念头通达</p>
+        </li>
+        <li class="flex items-start gap-3">
+          <span aria-hidden="true" class="mt-[0.65em] size-1.5 shrink-0 rotate-45 bg-amber-700/65 dark:bg-amber-400/65"></span>
+          <p>上士闻道，勤而行之</p>
+        </li>
+      </ul>
+    </section>
 
+    <div class="article-prose text-zinc-700 dark:text-zinc-300">
       <h2>联系方式</h2>
       <ul>
         <li>邮箱：<code>guweigang(at)bullsoft(dot)org</code></li>
@@ -44,7 +65,7 @@ import ProductGrid from '../components/ProductGrid.astro';
       <h2>教育经历</h2>
       <ul>
         <li><strong>2008.09 - 2011.07</strong> · 中南大学，硕士，信息院 系统分析与集成专业，导师 <a href="https://baike.baidu.com/item/%E7%8E%8B%E5%9B%BD%E5%86%9B/4686936" target="_blank" rel="noopener noreferrer">王国军教授</a></li>
-        <li><strong>2004.09 - 2008.07</strong> · 中南大学，本科，信息院 电子信息工程专业，获“湖南省优秀毕业生”证书，成绩 TOP 8%，获保送研究生资格</li>
+        <li><strong>2004.09 - 2008.07</strong> · 中南大学，本科，信息院 电子信息工程专业，湖南省优秀毕业生</li>
       </ul>
 
       <h2>工作经历</h2>
@@ -56,12 +77,6 @@ import ProductGrid from '../components/ProductGrid.astro';
         <li><strong>2009.03 - 2010.09</strong> · 湖南出版集团 <a href="https://baike.baidu.com/item/%E5%90%8D%E5%B8%88%E7%BD%91" target="_blank" rel="noopener noreferrer">名师网</a> · 在校实习</li>
       </ul>
 
-      <h2>开源与独立软件项目</h2>
-      <ul>
-        <li>创建 <a href="https://www.bullsoft.org/" target="_blank" rel="noopener noreferrer">布尔软件（Bullsoft）</a>，当前专注于 AI 原生桌面软件与基础运行时：AI Data Studio、vhttpd、PollyDB、vjsx。</li>
-        <li>早期开源项目：PHP 扩展级框架 <a href="http://phalconplus.bullsoft.org/" target="_blank" rel="noopener noreferrer">Phalcon+</a>（基于 Phalcon 及 Zephir）、MySQL 实时 Binlog 解析（Mysql Replication Listener / PHP Binlog）、基于 MySQL+Redis 的自增发号器、PHP 汉字转拼音扩展 PHP Pinyin。</li>
-        <li>早期参与 PHP 开源框架 Solar 项目，并独自翻译了《SolarPHP 中文手册》。</li>
-      </ul>
     </div>
 
     <ProductGrid />
