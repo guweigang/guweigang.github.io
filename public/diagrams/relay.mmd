@@ -1,0 +1,17 @@
+---
+config: {"theme":"base","fontFamily":"Arial, PingFang SC, sans-serif","sequence":{"useMaxWidth":false,"mirrorActors":false,"width":116,"height":42,"actorMargin":32,"messageMargin":32,"diagramMarginX":18,"diagramMarginY":18,"actorFontSize":16,"messageFontSize":15,"noteFontSize":15},"themeVariables":{"actorBkg":"#d9f9ef","actorBorder":"#086657","actorTextColor":"#086657","actorLineColor":"#b0bbd3","signalColor":"#086657","signalTextColor":"#182747","noteBkgColor":"#fff3d6","noteBorderColor":"#daa940","noteTextColor":"#69421a","labelBoxBkgColor":"#d9f9ef","labelBoxBorderColor":"#086657","labelTextColor":"#086657","loopTextColor":"#086657"}}
+---
+sequenceDiagram
+participant P as 小程序
+participant R as 云端 Relay
+participant W as Workbench
+W->>R: 主动连接，申请接管
+R->>R: 检查权限和环境归属
+P->>R: 调用云函数
+alt 环境和 OPENID 匹配
+R->>W: 转发请求
+W-->>R: 返回本地调试结果
+else 未匹配
+R->>R: 执行当前云端版本
+end
+R-->>P: 返回调用结果

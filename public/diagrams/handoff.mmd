@@ -1,0 +1,18 @@
+---
+config: {"theme":"base","fontFamily":"Arial, PingFang SC, sans-serif","sequence":{"useMaxWidth":false,"mirrorActors":false,"width":116,"height":42,"actorMargin":32,"messageMargin":32,"diagramMarginX":18,"diagramMarginY":18,"actorFontSize":16,"messageFontSize":15,"noteFontSize":15},"themeVariables":{"actorBkg":"#e9e9ff","actorBorder":"#39328b","actorTextColor":"#39328b","actorLineColor":"#b0bbd3","signalColor":"#39328b","signalTextColor":"#182747","noteBkgColor":"#fff3d6","noteBorderColor":"#daa940","noteTextColor":"#69421a","labelBoxBkgColor":"#e9e9ff","labelBoxBorderColor":"#39328b","labelTextColor":"#39328b","loopTextColor":"#39328b"}}
+---
+sequenceDiagram
+participant L as 本地 Codex
+participant M as AgentMail
+participant P as Cue
+L->>M: 提交核对任务和脱敏排班表
+M->>P: 通过我的邮箱投递
+rect rgb(233,239,255)
+Note over L: 继续开发
+Note over P: 核对排班
+end
+P-->>M: 回复冲突清单
+M->>M: 核验来信，关联原任务
+L->>M: 读取任务结果
+M-->>L: 返回清单和附件
+Note over L: 准备测试用例

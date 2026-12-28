@@ -1,0 +1,29 @@
+flowchart TB
+  me(("我")):::human
+  dev(("Codex")):::local
+  cue(("Cue")):::remote
+  bot(("测试 Bot")):::bot
+  muse(("Muse")):::remote
+  ops(("运营同事")):::human
+  schedule["核对排班"]:::task
+  rule["验证预约规则"]:::task
+  docs["更新客服问答"]:::task
+  me --- schedule
+  me --- rule
+  cue --- schedule
+  cue --- docs
+  dev --- schedule
+  dev --- rule
+  bot --- rule
+  muse --- docs
+  muse --- schedule
+  ops --- docs
+  ops --- schedule
+  schedule -.- rule
+  schedule -.- docs
+  rule -.- docs
+  classDef human fill:#ffe6b1
+  classDef local fill:#cfc6ff
+  classDef remote fill:#9bf4e7
+  classDef bot fill:#b9dfff
+  classDef task fill:#fff

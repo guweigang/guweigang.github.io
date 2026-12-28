@@ -1,0 +1,16 @@
+---
+config: {"theme":"base","fontFamily":"Arial, PingFang SC, sans-serif","sequence":{"useMaxWidth":false,"mirrorActors":false,"width":116,"height":42,"actorMargin":32,"messageMargin":32,"diagramMarginX":18,"diagramMarginY":18,"actorFontSize":16,"messageFontSize":15,"noteFontSize":15},"themeVariables":{"actorBkg":"#e9e9ff","actorBorder":"#39328b","actorTextColor":"#39328b","actorLineColor":"#b0bbd3","signalColor":"#39328b","signalTextColor":"#182747","noteBkgColor":"#fff3d6","noteBorderColor":"#daa940","noteTextColor":"#69421a","labelBoxBkgColor":"#e9e9ff","labelBoxBorderColor":"#39328b","labelTextColor":"#39328b","loopTextColor":"#39328b"}}
+---
+sequenceDiagram
+participant C as MCP 客户端
+participant S as AgentMail
+C->>S: 初始化会话，打开 SSE 连接
+C->>S: resources/subscribe
+C->>S: resources/read
+S-->>C: 补读已有回信
+Note over S: 新回信入库
+S-->>C: notifications/resources/updated
+C->>S: resources/read
+S-->>C: 未确认回信和 cursor
+Note over C: 去重并处理整批回信
+C->>S: inbox_ack(cursor)

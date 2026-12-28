@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="770" viewBox="0 0 900 770" role="img" aria-labelledby="title">
+<title id="title">Agent Mesh 设计愿景，人与智能体共同参与三项工作</title>
+<defs>
+<radialGradient id="bg"><stop stop-color="#21375a"/><stop offset="1" stop-color="#101834"/></radialGradient>
+<linearGradient id="route"><stop stop-color="#785ae4"/><stop offset="1" stop-color="#0db19e"/></linearGradient>
+<pattern id="grid" width="25" height="25" patternUnits="userSpaceOnUse"><circle cx="12" cy="12" r="1.25" fill="#718bc2" opacity=".23"/></pattern>
+</defs>
+<rect width="900" height="770" fill="url(#bg)"/><rect width="900" height="770" fill="url(#grid)"/>
+<g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" text-anchor="middle">
+<text x="139" y="54" fill="#eff5ff" font-weight="600" font-size="34">Agent Mesh</text>
+<text x="775" y="51" fill="#bfcaeb" font-weight="600" font-size="23">协作设计愿景</text>
+<circle cx="450" cy="385" r="179" fill="none" stroke="#7584cd" stroke-width="1" opacity="0.17"/>
+<circle cx="450" cy="385" r="269" fill="none" stroke="#7584cd" stroke-width="1" opacity="0.17"/>
+<circle cx="450" cy="385" r="332" fill="none" stroke="#7584cd" stroke-width="1" opacity="0.17"/>
+<path d="M450 125 L 626 317" fill="none" stroke="#ffd185" stroke-width="3.4" opacity="0.74" />
+<circle cx="562.64" cy="247.88" r="5.5" fill="#ffd185" stroke="#132141" stroke-width="2" opacity="1"/>
+<path d="M450 125 L 274 317" fill="none" stroke="#ffd185" stroke-width="3.4" opacity="0.74" />
+<circle cx="337.36" cy="247.88" r="5.5" fill="#ffd185" stroke="#132141" stroke-width="2" opacity="1"/>
+<path d="M790 211 L 626 317" fill="none" stroke="#57e6cf" stroke-width="3.4" opacity="0.74" />
+<circle cx="714.56" cy="259.76" r="5.5" fill="#57e6cf" stroke="#132141" stroke-width="2" opacity="1"/>
+<path d="M790 211 Q734 476 450 508" fill="none" stroke="#57e6cf" stroke-width="3.4" opacity="0.74" />
+<path d="M110 211 Q360 160 626 317" fill="none" stroke="#b4a1ff" stroke-width="3.4" opacity="0.74" />
+<path d="M110 211 L 274 317" fill="none" stroke="#b4a1ff" stroke-width="3.4" opacity="0.74" />
+<circle cx="185.44" cy="259.76" r="5.5" fill="#b4a1ff" stroke="#132141" stroke-width="2" opacity="1"/>
+<path d="M110 479 L 274 317" fill="none" stroke="#7ac5ff" stroke-width="3.4" opacity="0.74" />
+<circle cx="185.44" cy="404.48" r="5.5" fill="#7ac5ff" stroke="#132141" stroke-width="2" opacity="1"/>
+<path d="M790 479 L 450 508" fill="none" stroke="#57e6cf" stroke-width="3.4" opacity="0.74" />
+<circle cx="633.6" cy="492.34" r="5.5" fill="#57e6cf" stroke="#132141" stroke-width="2" opacity="1"/>
+<path d="M790 479 L 626 317" fill="none" stroke="#57e6cf" stroke-width="3.4" opacity="0.74" />
+<circle cx="714.56" cy="404.48" r="5.5" fill="#57e6cf" stroke="#132141" stroke-width="2" opacity="1"/>
+<path d="M450 652 L 450 508" fill="none" stroke="#ffd185" stroke-width="3.4" opacity="0.74" />
+<circle cx="450" cy="585.76" r="5.5" fill="#ffd185" stroke="#132141" stroke-width="2" opacity="1"/>
+<path d="M450 652 Q643 570 626 317" fill="none" stroke="#ffd185" stroke-width="3.4" opacity="0.74" />
+<path d="M626 317 L 274 317" fill="none" stroke="#c9d4ff" stroke-width="2.5" opacity="0.56" stroke-dasharray="7 9"/>
+<path d="M626 317 L 450 508" fill="none" stroke="#c9d4ff" stroke-width="2.5" opacity="0.56" stroke-dasharray="7 9"/>
+<path d="M274 317 L 450 508" fill="none" stroke="#c9d4ff" stroke-width="2.5" opacity="0.56" stroke-dasharray="7 9"/>
+<circle cx="450" cy="125" r="51" fill="#1d294c" stroke="#ffd185" stroke-width="1" opacity="0.48"/>
+<circle cx="450" cy="125" r="42" fill="#182847" stroke="#ffd185" stroke-width="2.6" opacity="1"/>
+<g transform="translate(450 125) scale(1.22)" stroke="#ffd185" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cy="-9" r="7"/><path d="M-14 13 Q-14 2 0 2 T14 13"/></g>
+<rect x="386" y="174" width="128" height="36" rx="12" fill="#101b37" stroke="none" stroke-width="1.6"/>
+<text x="450" y="201" fill="#eff5ff" font-weight="600" font-size="26">我</text>
+<circle cx="110" cy="211" r="51" fill="#1d294c" stroke="#b4a1ff" stroke-width="1" opacity="0.48"/>
+<circle cx="110" cy="211" r="42" fill="#182847" stroke="#b4a1ff" stroke-width="2.6" opacity="1"/>
+<g transform="translate(110 211) scale(1.22)" stroke="#b4a1ff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="-17" y="-13" width="34" height="26" rx="5"/><path d="m-10 -5 5 5 -5 5 M0 5h9"/></g>
+<rect x="46" y="260" width="128" height="36" rx="12" fill="#101b37" stroke="none" stroke-width="1.6"/>
+<text x="110" y="287" fill="#eff5ff" font-weight="600" font-size="26">Codex</text>
+<circle cx="790" cy="211" r="51" fill="#1d294c" stroke="#57e6cf" stroke-width="1" opacity="0.48"/>
+<circle cx="790" cy="211" r="42" fill="#182847" stroke="#57e6cf" stroke-width="2.6" opacity="1"/>
+<g transform="translate(790 211) scale(1.22)" stroke="#57e6cf" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="-17" y="-12" width="34" height="24" rx="5"/><path d="M-16 -8 0 3 16 -8"/></g>
+<rect x="726" y="260" width="128" height="36" rx="12" fill="#101b37" stroke="none" stroke-width="1.6"/>
+<text x="790" y="287" fill="#eff5ff" font-weight="600" font-size="26">Cue</text>
+<circle cx="110" cy="479" r="51" fill="#1d294c" stroke="#7ac5ff" stroke-width="1" opacity="0.48"/>
+<circle cx="110" cy="479" r="42" fill="#182847" stroke="#7ac5ff" stroke-width="2.6" opacity="1"/>
+<g transform="translate(110 479) scale(1.22)" stroke="#7ac5ff" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="-14" y="-9" width="28" height="22" rx="6"/><path d="M0 -10v-6 M-6 0v3 M6 0v3 M-18 0v5 M18 0v5"/></g>
+<rect x="46" y="528" width="128" height="36" rx="12" fill="#101b37" stroke="none" stroke-width="1.6"/>
+<text x="110" y="555" fill="#eff5ff" font-weight="600" font-size="26">测试 Bot</text>
+<circle cx="790" cy="479" r="51" fill="#1d294c" stroke="#57e6cf" stroke-width="1" opacity="0.48"/>
+<circle cx="790" cy="479" r="42" fill="#182847" stroke="#57e6cf" stroke-width="2.6" opacity="1"/>
+<g transform="translate(790 479) scale(1.22)" stroke="#57e6cf" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="-17" y="-12" width="34" height="24" rx="5"/><path d="M-16 -8 0 3 16 -8"/></g>
+<rect x="726" y="528" width="128" height="36" rx="12" fill="#101b37" stroke="none" stroke-width="1.6"/>
+<text x="790" y="555" fill="#eff5ff" font-weight="600" font-size="26">Muse</text>
+<circle cx="450" cy="652" r="51" fill="#1d294c" stroke="#ffd185" stroke-width="1" opacity="0.48"/>
+<circle cx="450" cy="652" r="42" fill="#182847" stroke="#ffd185" stroke-width="2.6" opacity="1"/>
+<g transform="translate(450 652) scale(1.22)" stroke="#ffd185" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cy="-9" r="7"/><path d="M-14 13 Q-14 2 0 2 T14 13"/></g>
+<rect x="386" y="701" width="128" height="36" rx="12" fill="#101b37" stroke="none" stroke-width="1.6"/>
+<text x="450" y="728" fill="#eff5ff" font-weight="600" font-size="26">运营同事</text>
+<rect x="517" y="283" width="218" height="68" rx="20" fill="#edf3ff" stroke="#98b0ee" stroke-width="1.6"/>
+<text x="626" y="326" fill="#172753" font-weight="600" font-size="26">核对排班</text>
+<rect x="165" y="283" width="218" height="68" rx="20" fill="#edf3ff" stroke="#98b0ee" stroke-width="1.6"/>
+<text x="274" y="326" fill="#172753" font-weight="600" font-size="26">验证预约规则</text>
+<rect x="341" y="474" width="218" height="68" rx="20" fill="#edf3ff" stroke="#98b0ee" stroke-width="1.6"/>
+<text x="450" y="517" fill="#172753" font-weight="600" font-size="26">更新客服问答</text>
+<text x="155" y="663" fill="#cad6ff" font-weight="500" font-size="22">实线 · 参与任务</text>
+<text x="747" y="663" fill="#cad6ff" font-weight="500" font-size="22">虚线 · 任务关联</text>
+</g>
+</svg>

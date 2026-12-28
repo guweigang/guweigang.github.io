@@ -1,0 +1,20 @@
+---
+config: {"theme":"base","fontFamily":"Arial, PingFang SC, sans-serif","sequence":{"useMaxWidth":false,"mirrorActors":false,"width":116,"height":42,"actorMargin":32,"messageMargin":32,"diagramMarginX":18,"diagramMarginY":18,"actorFontSize":16,"messageFontSize":15,"noteFontSize":15},"themeVariables":{"actorBkg":"#e9e9ff","actorBorder":"#39328b","actorTextColor":"#39328b","actorLineColor":"#b0bbd3","signalColor":"#39328b","signalTextColor":"#182747","noteBkgColor":"#fff3d6","noteBorderColor":"#daa940","noteTextColor":"#69421a","labelBoxBkgColor":"#e9e9ff","labelBoxBorderColor":"#39328b","labelTextColor":"#39328b","loopTextColor":"#39328b"}}
+---
+sequenceDiagram
+participant A as 会话 A
+participant H as 本地客户端
+participant M as AgentMail
+A->>H: 委派任务并约定后续动作
+H->>M: 发出任务
+M-->>H: 返回任务编号
+Note over H: 记录任务与会话 A 的关联
+Note over A: 本轮结束
+M-->>H: 通知有更新
+H->>M: 取回最新结果
+Note over H: 核对原会话和权限
+alt 仍在授权范围内
+H->>A: 恢复上下文，继续工作
+else 需要重新授权
+Note over H: 保留结果，等我确认
+end

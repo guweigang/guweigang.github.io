@@ -1,0 +1,17 @@
+---
+config: {"theme":"base","fontFamily":"Arial, PingFang SC, sans-serif","sequence":{"useMaxWidth":false,"mirrorActors":false,"width":116,"height":42,"actorMargin":32,"messageMargin":32,"diagramMarginX":18,"diagramMarginY":18,"actorFontSize":16,"messageFontSize":15,"noteFontSize":15},"themeVariables":{"actorBkg":"#d9f9ef","actorBorder":"#086657","actorTextColor":"#086657","actorLineColor":"#b0bbd3","signalColor":"#086657","signalTextColor":"#182747","noteBkgColor":"#fff3d6","noteBorderColor":"#daa940","noteTextColor":"#69421a","labelBoxBkgColor":"#d9f9ef","labelBoxBorderColor":"#086657","labelTextColor":"#086657","loopTextColor":"#086657"}}
+---
+sequenceDiagram
+participant W as Workbench
+participant C as 微信云
+W->>C: 准备部署，上传函数文件
+C->>C: 计算摘要，对比版本清单
+C-->>W: 展示增删改和警告
+Note over W: 开发者核对目标环境
+W->>C: 确认发布
+C->>C: 保存版本，切换运行指向
+C-->>W: 返回发布结果
+opt 需要回退
+W->>C: 选择保留的旧版本
+Note over C: 切回代码，保留业务数据
+end
